@@ -13,10 +13,10 @@ codeunit 50150 "DRG VP Events"
     //     "duplex":[default=false],
     //     "color":[default=false],
     //     "defaultcopies":[default=1],
-    //     "papertrays":  
+    //     "papertrays":
     //     [
     //         {
-    //             "papersourcekind":'Upper' | 1, 
+    //             "papersourcekind":'Upper' | 1,
     //             "paperkind":'A4' | 9,
     //             "units":[default='HI'],
     //             "height":[default=0],
@@ -64,6 +64,7 @@ codeunit 50150 "DRG VP Events"
         RespMessage: HttpResponseMessage;
         PrinterNameToken: JsonToken;
         PrinterName: Text;
+        Error: Text;
     begin
         if Success then
             exit;
@@ -80,10 +81,12 @@ codeunit 50150 "DRG VP Events"
             ContentHeaders.Add('Content-Type', 'application/octet-stream');
 
             ReqMessage.Content := Content;
-            if Client.Post(VPSetup."Print API URL", Content, RespMessage) then
+            if Client.Post(VPSetup."Print API URL", Content, RespMessage) then begin
                 Success := RespMessage.IsSuccessStatusCode();
+                if RespMessage.Content.ReadAs(Error) then;
+            end else
+                Error := GetLastErrorText();
             exit;
         end;
-
     end;
 }
