@@ -1,6 +1,6 @@
 namespace VirtualPrinter.VirtualPrinter;
 
-page 50150 "DRG VP Print Setup"
+page 18153830 "DRG VP Print Setup"
 {
     ApplicationArea = All;
     Caption = 'API Print Setup';

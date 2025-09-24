@@ -2,7 +2,7 @@ namespace VirtualPrinter.VirtualPrinter;
 
 using VirtualPrinter.VirtualPrinter;
 
-permissionset 50150 "DRG VP Permissions"
+permissionset 18153830 "DRG VP Permissions"
 {
     Assignable = true;
     Permissions =

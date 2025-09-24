@@ -4,7 +4,7 @@ using Microsoft.Foundation.Reporting;
 
 // https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-reports-create-printer-extension
 
-codeunit 50150 "DRG VP Events"
+codeunit 18153830 "DRG VP Events"
 {
 
     // {
@@ -33,7 +33,7 @@ codeunit 50150 "DRG VP Events"
     begin
         PaperTray.Add('papersourcekind', 'Upper');
         PaperTray.Add('paperkind', 'A4');
-        Printers.Add('Virtual Printer A4', this.CreaePrinterFromPaperTray(PaperTray));
+        Printers.Add('Virtual Printer A4', CreaePrinterFromPaperTray(PaperTray));
 
         Clear(PaperTray);
         PaperTray.Add('papersourcekind', 'Custom');
@@ -41,7 +41,7 @@ codeunit 50150 "DRG VP Events"
         PaperTray.Add('width', 100);
         PaperTray.Add('height', 100);
         PaperTray.Add('units', 'mm');
-        Printers.Add('Virtual Printer 100mm', this.CreaePrinterFromPaperTray(PaperTray));
+        Printers.Add('Virtual Printer 100mm', CreaePrinterFromPaperTray(PaperTray));
     end;
 
     local procedure CreaePrinterFromPaperTray(PaperTray: JsonObject) Payload: JsonObject
@@ -64,6 +64,7 @@ codeunit 50150 "DRG VP Events"
         RespMessage: HttpResponseMessage;
         PrinterNameToken: JsonToken;
         PrinterName: Text;
+        Error: Text;
     begin
         if Success then
             exit;
@@ -80,8 +81,11 @@ codeunit 50150 "DRG VP Events"
             ContentHeaders.Add('Content-Type', 'application/octet-stream');
 
             ReqMessage.Content := Content;
-            if Client.Post(VPSetup."Print API URL", Content, RespMessage) then
+            if Client.Post(VPSetup."Print API URL", Content, RespMessage) then begin
                 Success := RespMessage.IsSuccessStatusCode();
+                if RespMessage.Content.ReadAs(Error) then;
+            end else
+                Error := GetLastErrorText();
             exit;
         end;
 

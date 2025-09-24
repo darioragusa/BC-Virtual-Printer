@@ -1,6 +1,6 @@
 namespace VirtualPrinter.VirtualPrinter;
 
-table 50150 "DRG VP Setup"
+table 18153830 "DRG VP Setup"
 {
     Caption = 'Virtual Printer Setup';
     DataClassification = CustomerContent;
